@@ -101,3 +101,23 @@ To hide the control, set `show: false`.
 The theme values remain `light`, `dark` and `auto`. The trigger icons keep `data-pixelfix-theme-icon="light|dark|auto"`; the option buttons keep `data-pixelfix-theme-value="light|dark|auto"`. These attributes are integration hooks for the existing `header.js` behavior and should not be renamed or replaced. Each option's `aria-pressed` state, selected styling, check icon and trigger icon are updated by `header.js` at runtime.
 
 All Twig hash entries use trailing commas, including the final entry.
+
+
+## Theme ownership and application policy
+
+`theme.js` is the single source of truth for theme state, persistence, system preference
+resolution and theme-control updates. `header.js` must not read or write the theme
+preference or register a second theme handler; it is responsible for header interactions
+such as fullscreen.
+
+The application document may declare `data-pixelfix-theme-default="light"` to define
+the deterministic initial mode. Applications that require a fixed palette can declare
+`data-pixelfix-theme-lock="light"`. When locked, the theme API always applies that mode,
+does not persist a conflicting browser-local preference and ignores theme selection
+controls. The PixelFix starter application uses this fixed light policy so its appearance
+does not vary between browsers or operating-system colour preferences.
+
+The framework-generated application remains configurable: Light and Dark are explicit
+choices, while Auto follows the operating-system preference only when the user selects
+Auto. The theme bootstrap in `components/layout/app-styles.twig` runs before Bootstrap
+stylesheets to avoid a flash of an incorrect palette.

@@ -321,6 +321,12 @@ function initializeBootstrapValidation(
 
 	Array.from(forms).forEach(form => {
 
+		// The shared PixelFix field validator owns opted-in forms. Avoid
+		// attaching a second submit handler that would suppress inline feedback.
+		if (form.dataset.pixelfixValidationReady === '1' || form.matches('form[data-pixelfix-validation]')) {
+			return;
+		}
+
 		// =================================================
 		// CHECK FOR REQUIRED FIELDS
 		// =================================================

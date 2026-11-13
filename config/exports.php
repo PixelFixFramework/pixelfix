@@ -37,4 +37,10 @@ return [
             FILTER_VALIDATE_BOOL,
         ),
     ],
+    // DOCX template processing uses the optional phpoffice/phpword package.
+    'docx' => [
+        // Relative to BASE_PATH unless an absolute path is configured.
+        'template_path' => env('DOCX_TEMPLATE_PATH', BASE_PATH . '/resources/documents/templates')
+            ?: BASE_PATH . '/resources/documents/templates',
+    ],
 ];

@@ -895,8 +895,7 @@ textarea::placeholder {
 
 }
 
-.pixelfix-user-header-image,
-.pixelfix-user-header-avatar {
+.pixelfix-user-header-media {
 
     width: 80px;
 
@@ -904,13 +903,33 @@ textarea::placeholder {
 
     flex: 0 0 80px;
 
+    aspect-ratio: 1 / 1;
+
+    display: block;
+
+    overflow: hidden;
+
     border-radius: 50%;
 
 }
 
 .pixelfix-user-header-image {
 
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    min-width: 100%;
+
+    max-width: none;
+
     object-fit: cover;
+
+    object-position: center;
+
+    border-radius: inherit;
 
     box-shadow:
         0 .2rem .5rem
@@ -922,9 +941,15 @@ textarea::placeholder {
 
     display: inline-flex;
 
+    width: 100%;
+
+    height: 100%;
+
     align-items: center;
 
     justify-content: center;
+
+    border-radius: inherit;
 
     background: rgba(255, 255, 255, .2);
 
@@ -3202,4 +3227,116 @@ body.pixelfix-sidebar-open
     color: #fff;
     background-color: #bb2d3b;
     border-color: #b02a37;
+}
+
+/* =====================================================
+   PIXELFIX SEMANTIC THEME TOKENS
+   Keep custom application surfaces aligned with Bootstrap
+   in every supported colour mode.
+   ===================================================== */
+
+:root,
+[data-bs-theme="light"] {
+    color-scheme: light;
+    --pixelfix-page-bg: #f3f6fb;
+    --pixelfix-surface-bg: #ffffff;
+    --pixelfix-surface-raised: #ffffff;
+    --pixelfix-surface-muted: #f5f7fb;
+    --pixelfix-text: #172b45;
+    --pixelfix-text-muted: #64748b;
+    --pixelfix-border: #dce4ef;
+    --pixelfix-page-gradient:
+        radial-gradient(circle at 15% 20%, rgba(13, 110, 253, .08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(111, 66, 193, .06), transparent 35%),
+        linear-gradient(135deg, #f3f6fb 0%, #f7f8fc 50%, #ffffff 100%);
+    --pixelfix-surface-border: var(--pixelfix-border);
+}
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --pixelfix-page-bg: #111827;
+    --pixelfix-surface-bg: #1f2937;
+    --pixelfix-surface-raised: #273449;
+    --pixelfix-surface-muted: #182334;
+    --pixelfix-text: #e5edf7;
+    --pixelfix-text-muted: #a8b5c7;
+    --pixelfix-border: #37465a;
+    --pixelfix-page-gradient:
+        radial-gradient(circle at 15% 20%, rgba(13, 110, 253, .12), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(111, 66, 193, .10), transparent 35%),
+        linear-gradient(135deg, #111827 0%, #172235 50%, #1f2937 100%);
+    --pixelfix-surface-border: var(--pixelfix-border);
+}
+
+html,
+body {
+    color-scheme: inherit;
+}
+
+body {
+    background: var(--pixelfix-page-gradient);
+    color: var(--bs-body-color);
+}
+
+.pixelfix-header {
+    background: var(--pixelfix-page-gradient);
+    color: var(--bs-body-color);
+    border-color: var(--pixelfix-surface-border);
+}
+
+.pixelfix-main,
+.pixelfix-page-content {
+    color: var(--bs-body-color);
+}
+
+.card,
+.modal-content,
+.dropdown-menu,
+.popover,
+.list-group,
+.offcanvas,
+.toast,
+.pixelfix-user-menu .dropdown-menu {
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+}
+
+.table {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: var(--bs-body-bg);
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-striped-color: var(--bs-body-color);
+    --bs-table-striped-bg: var(--bs-tertiary-bg);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-hover-bg: var(--bs-secondary-bg);
+}
+
+.form-control,
+.form-select,
+.input-group-text,
+.form-control:focus,
+.form-select:focus {
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+}
+
+.form-control::placeholder,
+.form-select:disabled,
+.form-control:disabled {
+    color: var(--bs-secondary-color);
+}
+
+.pixelfix-nav-link,
+.pixelfix-message-item,
+.pixelfix-user-body a {
+    color: var(--bs-body-color);
+}
+
+.pixelfix-nav-link:hover,
+.pixelfix-message-item:hover,
+.pixelfix-user-body a:hover {
+    color: var(--bs-emphasis-color);
+    background-color: var(--bs-tertiary-bg);
 }

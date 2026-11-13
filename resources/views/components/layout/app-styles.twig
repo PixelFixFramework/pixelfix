@@ -1,4 +1,42 @@
     {# =====================================================
+       PIXELFIX THEME BOOTSTRAP
+       Resolve the theme before CSS paints to avoid a flash and
+       prevent the browser's native colour preference from leaking
+       into the application unless Auto was explicitly selected.
+       ===================================================== #}
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var modes = ['light', 'dark', 'auto'];
+            var lock = root.getAttribute('data-pixelfix-theme-lock');
+            var mode = lock;
+
+            if (!mode) {
+                try {
+                    mode = localStorage.getItem('pixelfix-theme');
+                } catch (error) {
+                    mode = null;
+                }
+            }
+
+            if (!modes.includes(mode)) {
+                mode = root.getAttribute('data-pixelfix-theme-default') || 'light';
+            }
+
+            if (!modes.includes(mode)) mode = 'light';
+
+            var resolved = mode === 'auto'
+                ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : mode;
+
+            root.setAttribute('data-bs-theme', resolved);
+            root.setAttribute('data-pixelfix-theme', mode);
+            root.style.colorScheme = resolved;
+        })();
+    </script>
+
+    {# =====================================================
        BOOTSTRAP
        ===================================================== #}
 

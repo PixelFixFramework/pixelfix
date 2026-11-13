@@ -66,6 +66,19 @@ $app->bootstrapWith([
 
 ]);
 
+// ===========================================================================
+// NORMALIZE THE PUBLIC APPLICATION MOUNT PATH
+// ===========================================================================
+
+if (PHP_SAPI !== 'cli' && PHP_SAPI !== 'phpdbg') {
+    $configuredBasePath = trim((string) config('app.base_path', '/'));
+    $normalizedBasePath = $configuredBasePath === '' || $configuredBasePath === '/'
+        ? ''
+        : '/' . trim($configuredBasePath, '/');
+
+    $_SERVER['SCRIPT_NAME'] = $normalizedBasePath . '/index.php';
+}
+
 // =========================================================
 // BOOT APPLICATION
 // =========================================================
